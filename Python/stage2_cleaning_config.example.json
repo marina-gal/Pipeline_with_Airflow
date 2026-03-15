@@ -1,0 +1,28 @@
+{
+    "input": {
+        "excel_path": "test_transform_pipeline.xlsx",
+        "sheet_name": 0
+    },
+    "custom_rules": {
+        "currency_column": "currency",
+        "currency_fill_value": "EURO",
+        "special_fill_column": "c",
+        "special_fill_source_column": "currency",
+        "country_column": "country",
+        "country_fill_value": "CHINA",
+        "dtype_rules": {
+            "amount": "float",
+            "tax": "float",
+            "discount": "float",
+            "score": "float",
+            "quantity": "int",
+            "currency": "string",
+            "country": "string",
+            "segment": "string",
+            "c": "float"
+        }
+    },
+    "output": {
+        "cleaned_excel_path": "output/test_transform_pipeline_cleaned.xlsx"
+    }
+}

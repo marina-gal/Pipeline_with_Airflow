@@ -1,0 +1,100 @@
+{
+  "input": {
+    "sheet_name": 0,
+    "dtype": {}
+  },
+  "global_transforms": {
+    "rename_columns": {
+      "Old Name": "new_name"
+    },
+    "strip_whitespace_columns": [
+      "category",
+      "status"
+    ],
+    "replace_values": {
+      "status": {
+        "Pending": "PENDING",
+        "Done": "DONE"
+      }
+    },
+    "fillna": {
+      "country": "UNKNOWN"
+    },
+    "new_columns": [
+      {
+        "name": "full_id",
+        "type": "concat",
+        "columns": [
+          "country",
+          "id"
+        ],
+        "separator": "-"
+      }
+    ]
+  },
+  "category_split": {
+    "column": "category",
+    "folders": {
+      "A": [
+        "A",
+        "Alpha"
+      ],
+      "B": [
+        "B",
+        "Beta"
+      ],
+      "C": [
+        "C",
+        "Gamma"
+      ]
+    }
+  },
+  "per_folder_transforms": {
+    "A": {
+      "select_columns": [
+        "full_id",
+        "status",
+        "value"
+      ],
+      "drop_metrics_1_to_30": true
+    },
+    "B": {
+      "drop_columns": [
+        "raw_notes"
+      ],
+      "drop_metrics_1_to_30": true
+    },
+    "C": {
+      "copy_columns": [
+        {
+          "source": "value",
+          "target": "value_backup"
+        }
+      ],
+      "fill_metric_blanks_with_mean": true
+    },
+    "UNKNOWN": {}
+  },
+  "csv_exports": {
+    "split_by_columns": [
+      "country",
+      "status"
+    ],
+    "file_name_template": "{folder}_{country}_{status}.csv",
+    "remove_spaces_in_names": true
+  },
+  "stage4_rules": {
+    "allowed_currencies": [
+      "BTC",
+      "EUR",
+      "USD",
+      "EURO",
+      "CHF",
+      "PESO",
+      "JPY",
+      "US DOLLAR",
+      "AUDD",
+      "GBP"
+    ]
+  }
+}
